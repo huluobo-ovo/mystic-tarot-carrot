@@ -1,0 +1,38 @@
+<view class="container">
+
+  <view class="date-badge">{{dailyDateStr}}</view>
+
+  <!-- Undrawn: card back -->
+  <view wx:if="{{!dailyDrawn}}" class="daily-card-wrap" bindtap="drawDaily">
+    <view class="card-back">
+      <text class="card-back-star">✦</text>
+    </view>
+    <text class="card-back-hint">点击抽取今日指引</text>
+  </view>
+
+  <!-- Drawn: full card display -->
+  <view wx:else class="daily-card-wrap">
+    <view class="card-full {{dailyCard.reversed ? 'rev' : ''}}">
+      <view class="cf-num">{{dailyCard.num}}  {{dailyCard.symbol}}</view>
+      <view class="cf-divider"></view>
+      <view class="cf-symbol">{{dailyCard.symbol}}</view>
+      <view class="cf-name">{{dailyCard.name}}</view>
+      <view class="cf-suit">{{dailyCard.suit}}</view>
+      <view class="cf-divider"></view>
+      <view class="cf-ori {{dailyCard.reversed ? 'rev' : ''}}">
+        {{dailyCard.reversed ? '▽  逆位  ▽' : '◆  正位  ◆'}}
+      </view>
+      <view class="cf-kw">
+        {{dailyCard.reversed ? dailyCard.key_r : dailyCard.key_u}}
+      </view>
+    </view>
+
+    <view class="daily-reading">
+      <text class="dr-title">今日解读</text>
+      <text class="dr-text">{{dailyMessage}}</text>
+    </view>
+
+    <view class="daily-hint">每日仅可抽取一次，明天再来 ✦</view>
+  </view>
+
+</view>

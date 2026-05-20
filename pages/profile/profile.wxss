@@ -1,7 +1,7 @@
 .container {
   min-height: 100vh;
-  background: linear-gradient(180deg, #0d0221 0%, #18053c 100%);
-  padding-bottom: 60rpx;
+  background: linear-gradient(180deg, #F5F2FF 0%, #E8E0FF 100%);
+  padding-bottom: 160rpx;
 }
 
 /* ── Header ─────────────────────────────── */
@@ -10,17 +10,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 80rpx;
-  padding-bottom: 40rpx;
+  padding-top: 64rpx;
+  padding-bottom: 32rpx;
 }
 
 .avatar-btn {
-  width: 160rpx;
-  height: 160rpx;
+  width: 140rpx;
+  height: 140rpx;
   padding: 0;
   margin: 0;
   background: transparent;
-  border: 2rpx solid #8a6220;
+  border: 2rpx solid #CBBDE6;
   border-radius: 50%;
   overflow: hidden;
   line-height: 1;
@@ -28,133 +28,136 @@
 
 .avatar-btn::after {
   border: none;
-  outline: none;
-  box-shadow: none;
 }
 
 .avatar {
-  width: 160rpx;
-  height: 160rpx;
+  width: 140rpx;
+  height: 140rpx;
   border-radius: 50%;
 }
 
 .avatar-placeholder {
-  width: 160rpx;
-  height: 160rpx;
+  width: 140rpx;
+  height: 140rpx;
   border-radius: 50%;
-  background: #160830;
+  background: #FAF8FF;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .avatar-place-icon {
-  font-size: 64rpx;
-  color: #8a6220;
+  font-size: 52rpx;
+  color: #CBBDE6;
 }
 
 .nickname-wrap {
-  margin-top: 28rpx;
+  margin-top: 24rpx;
 }
 
 .nickname-input {
   text-align: center;
-  font-size: 36rpx;
+  font-size: 34rpx;
   font-weight: bold;
-  color: #e8c875;
+  color: #3A2F5C;
   min-width: 300rpx;
-  height: 60rpx;
-  line-height: 60rpx;
+  height: 56rpx;
+  line-height: 56rpx;
 }
 
 .nick-placeholder {
-  color: #7040b0;
+  color: #CBBDE6;
   font-size: 28rpx;
 }
 
 .uid {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
-  color: #2d1550;
+  color: #CBBDE6;
 }
 
-/* ── History section ────────────────────── */
+/* ── History ────────────────────────────── */
 
 .history-section {
   padding: 0 36rpx;
 }
 
 .section-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20rpx;
-  margin: 40rpx 0 28rpx;
+  text-align: center;
   font-size: 28rpx;
   font-weight: bold;
-  color: #d4a843;
-}
-
-.sec-line {
-  width: 80rpx;
-  height: 1rpx;
-  background: #8a6220;
+  color: #3A2F5C;
+  margin: 28rpx 0 24rpx;
 }
 
 .loading, .empty {
   text-align: center;
-  padding: 60rpx 0;
-  color: #7040b0;
+  padding: 80rpx 0;
+  color: #7A6B99;
   font-size: 26rpx;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  color: #CBBDE6;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 26rpx;
+  color: #7A6B99;
 }
 
 .empty-hint {
   display: block;
-  margin-top: 16rpx;
-  color: #d4a843;
+  margin-top: 12rpx;
   font-size: 24rpx;
+  color: #3A2F5C;
 }
 
 /* ── Reading items ──────────────────────── */
 
 .reading-item {
-  background: #160830;
-  border: 1rpx solid #2d1550;
+  background: #FFFFFF;
+  border: 1rpx solid #EEEEEE;
   border-radius: 12rpx;
   padding: 24rpx;
   margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(58, 47, 92, 0.04);
 }
 
 .ri-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16rpx;
+  margin-bottom: 14rpx;
 }
 
 .ri-question {
   font-size: 28rpx;
   font-weight: bold;
-  color: #f0e6d3;
+  color: #333333;
 }
 
 .ri-date {
   font-size: 22rpx;
-  color: #7040b0;
+  color: #CBBDE6;
 }
 
 .ri-cards {
   display: flex;
-  gap: 12rpx;
+  gap: 10rpx;
   flex-wrap: wrap;
-  margin-bottom: 16rpx;
+  margin-bottom: 14rpx;
 }
 
 .ri-card-tag {
   font-size: 22rpx;
-  color: #e8c875;
-  background: rgba(212, 168, 67, 0.1);
-  border: 1rpx solid #8a6220;
+  color: #3A2F5C;
+  background: #F5F2FF;
+  border: 1rpx solid #CBBDE6;
   border-radius: 6rpx;
   padding: 4rpx 14rpx;
 }
@@ -167,43 +170,30 @@
 
 .ri-expand {
   font-size: 24rpx;
-  color: #d4a843;
+  color: #3A2F5C;
   padding: 8rpx 0;
 }
 
 .ri-expand:active {
-  color: #e8c875;
+  color: #7A6B99;
 }
 
 .ri-delete {
   font-size: 24rpx;
-  color: #c87878;
+  color: #C87878;
   padding: 8rpx 16rpx;
 }
 
 .ri-delete:active {
-  color: #ff9999;
+  color: #E88888;
 }
 
 .ri-interp {
   margin-top: 20rpx;
   padding-top: 20rpx;
-  border-top: 1rpx solid #2d1550;
+  border-top: 1rpx solid #EEEEEE;
   font-size: 24rpx;
-  color: #c0b0d0;
+  color: #666666;
   line-height: 1.8;
   white-space: pre-wrap;
-}
-
-/* ── Back button ────────────────────────── */
-
-.back-btn {
-  text-align: center;
-  padding: 40rpx 0;
-  font-size: 24rpx;
-  color: #7040b0;
-}
-
-.back-btn:active {
-  color: #d4a843;
 }

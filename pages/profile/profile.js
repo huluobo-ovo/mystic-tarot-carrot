@@ -10,30 +10,27 @@ Page({
   },
 
   onShow() {
-    // Reload profile from global data
     const p = app.globalData.profile || { nickName: '', avatarUrl: '' };
     this.setData({
       profile: p,
       uid: p.nickName ? p.nickName.slice(0, 2) + '****' : ''
     });
     this.loadReadings();
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2 });
+    }
   },
-
-  // ── Avatar ──────────────────────────────
 
   onChooseAvatar(e) {
     const avatarUrl = e.detail.avatarUrl;
     const nickName = this.data.profile.nickName || '';
     this.setData({ 'profile.avatarUrl': avatarUrl });
     app.globalData.profile.avatarUrl = avatarUrl;
-    // Save to cloud
     wx.cloud.callFunction({
       name: 'user',
       data: { action: 'update', avatarUrl, nickName }
     });
   },
-
-  // ── Nickname ────────────────────────────
 
   onNicknameSave(e) {
     const nickName = e.detail.value.trim();
@@ -44,14 +41,11 @@ Page({
       uid: nickName.slice(0, 2) + '****'
     });
     app.globalData.profile.nickName = nickName;
-    // Save to cloud
     wx.cloud.callFunction({
       name: 'user',
       data: { action: 'update', avatarUrl, nickName }
     });
   },
-
-  // ── Readings ────────────────────────────
 
   loadReadings() {
     this.setData({ loading: true });
@@ -71,9 +65,7 @@ Page({
 
   toggleExpand(e) {
     const id = e.currentTarget.dataset.id;
-    this.setData({
-      expandedId: this.data.expandedId === id ? null : id
-    });
+    this.setData({ expandedId: this.data.expandedId === id ? null : id });
   },
 
   deleteReading(e) {
@@ -81,7 +73,7 @@ Page({
     wx.showModal({
       title: '确认删除',
       content: '确定要删除这条占卜记录吗？',
-      confirmColor: '#c87878',
+      confirmColor: '#C87878',
       success: (res) => {
         if (!res.confirm) return;
         wx.cloud.callFunction({
@@ -95,8 +87,6 @@ Page({
     });
   },
 
-  // ── Helpers ─────────────────────────────
-
   formatDate(ts) {
     const d = new Date(ts);
     const y = d.getFullYear();
@@ -105,9 +95,5 @@ Page({
     const h = String(d.getHours()).padStart(2, '0');
     const min = String(d.getMinutes()).padStart(2, '0');
     return `${y}-${m}-${day} ${h}:${min}`;
-  },
-
-  goHome() {
-    wx.navigateBack();
   }
 });

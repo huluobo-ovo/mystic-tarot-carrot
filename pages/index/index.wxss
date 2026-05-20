@@ -1,9 +1,10 @@
 /* ── Colors ─────────────────────────────── */
-/* BG: #0d0221, Card BG: #160830, Gold: #d4a843, GoldL: #e8c875, GoldD: #8a6220, Cream: #f0e6d3, Purple: #7040b0 */
+/* Primary: #3A2F5C, Sub: #7A6B99, Border: #CBBDE6, BG: #F5F2FF */
+/* Card BG: #FAF8FF, Text: #333333, White: #FFFFFF */
 
 .container {
   min-height: 100vh;
-  background: linear-gradient(180deg, #0d0221 0%, #18053c 100%);
+  background: linear-gradient(180deg, #F5F2FF 0%, #E8E0FF 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,232 +16,126 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 120rpx;
+  padding-top: 100rpx;
   width: 100%;
 }
 
 .title {
-  font-size: 52rpx;
+  font-size: 48rpx;
   font-weight: bold;
-  color: #d4a843;
-  letter-spacing: 8rpx;
+  color: #3A2F5C;
+  letter-spacing: 10rpx;
 }
 
 .subtitle {
-  font-size: 26rpx;
-  color: #f0e6d3;
-  margin-top: 24rpx;
-  letter-spacing: 6rpx;
+  font-size: 28rpx;
+  color: #7A6B99;
+  margin-top: 16rpx;
+  letter-spacing: 4rpx;
 }
 
 .divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 36rpx 0;
-  width: 70%;
-  position: relative;
+  margin: 32rpx 0;
+  width: 60%;
+  gap: 16rpx;
 }
 
-.divider-small {
-  margin: 28rpx 0;
-}
+.divider-small { margin: 24rpx 0; }
 
 .divider-line {
   flex: 1;
   height: 1rpx;
-  background: #8a6220;
+  background: #CBBDE6;
 }
 
 .divider-dot {
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  background: #8a6220;
-  position: absolute;
-}
-
-/* ── Daily Card ──────────────────────────── */
-
-.daily-section {
-  width: 600rpx;
-  margin-top: 8rpx;
-  padding: 24rpx;
-  background: rgba(22, 8, 48, 0.7);
-  border: 1rpx solid #2d1550;
-  border-radius: 16rpx;
-  transition: border-color 0.3s;
-}
-
-.daily-section:active {
-  border-color: #8a6220;
-}
-
-.daily-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20rpx;
-}
-
-.daily-title {
-  font-size: 26rpx;
-  font-weight: bold;
-  color: #d4a843;
-  letter-spacing: 4rpx;
-}
-
-.daily-date {
-  font-size: 22rpx;
-  color: #7040b0;
-}
-
-/* Undrawn state */
-.daily-undrawn {
-  display: flex;
-  align-items: center;
-  gap: 24rpx;
-}
-
-.daily-card-back {
-  width: 100rpx;
-  height: 140rpx;
-  background: #160830;
-  border: 2rpx solid #8a6220;
-  border-radius: 8rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.dcb-star {
-  font-size: 44rpx;
-  color: #8a6220;
-}
-
-.daily-tap-hint {
-  font-size: 26rpx;
-  color: #9b6fd0;
-}
-
-/* Drawn state */
-.daily-drawn {
-  display: flex;
-  align-items: flex-start;
-  gap: 24rpx;
-}
-
-.daily-card-mini {
-  min-width: 100rpx;
-  height: 140rpx;
-  background: #160830;
-  border: 2rpx solid #d4a843;
-  border-radius: 8rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 8rpx 6rpx;
-  box-sizing: border-box;
-}
-
-.daily-card-mini.rev {
-  border-color: #c87878;
-}
-
-.dcm-symbol {
-  font-size: 36rpx;
-  color: #2d1550;
-  line-height: 1;
-}
-
-.dcm-name {
-  font-size: 22rpx;
-  font-weight: bold;
-  color: #e8c875;
-  margin-top: 4rpx;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.dcm-ori {
-  font-size: 18rpx;
-  color: #d4a843;
-  margin-top: 2rpx;
-}
-
-.daily-card-mini.rev .dcm-ori {
-  color: #c87878;
-}
-
-.daily-msg {
-  flex: 1;
-  display: flex;
-  align-items: center;
-}
-
-.daily-msg-text {
-  font-size: 26rpx;
-  color: #f0e6d3;
-  line-height: 1.6;
+  font-size: 24rpx;
+  color: #CBBDE6;
 }
 
 .prompt {
-  font-size: 28rpx;
-  color: #f0e6d3;
-  margin-top: 12rpx;
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-top: 8rpx;
 }
 
 .input-wrap {
   margin-top: 36rpx;
-  padding: 4rpx;
-  background: #8a6220;
-  border-radius: 8rpx;
+  width: 82%;
+  position: relative;
 }
 
 .q-input {
-  width: 560rpx;
-  height: 80rpx;
-  background: #160830;
-  color: #f0e6d3;
+  width: 100%;
+  height: 160rpx;
+  background: #FAF8FF;
+  border: 1rpx solid #CBBDE6;
+  border-radius: 16rpx;
+  padding: 24rpx 20rpx;
   font-size: 28rpx;
-  text-align: center;
-  border-radius: 6rpx;
-  padding: 0 24rpx;
+  color: #333333;
+  box-sizing: border-box;
 }
 
 .placeholder {
-  color: #7040b0;
-  font-size: 26rpx;
+  color: #999999;
+  font-size: 28rpx;
 }
 
+.char-count {
+  position: absolute;
+  bottom: 8rpx;
+  right: 16rpx;
+  font-size: 20rpx;
+  color: #CBBDE6;
+}
+
+/* Button */
 .btn-wrap {
-  margin-top: 48rpx;
-  padding: 6rpx;
-  background: #8a6220;
-  border-radius: 10rpx;
+  margin-top: 32rpx;
+  width: 80%;
 }
 
-.gold-btn {
-  padding: 20rpx 56rpx;
-  background: #d4a843;
-  color: #0d0221;
-  font-size: 30rpx;
+.main-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: #3A2F5C;
+  color: #FFFFFF;
+  font-size: 32rpx;
   font-weight: bold;
-  border-radius: 8rpx;
+  border-radius: 44rpx;
   letter-spacing: 4rpx;
+  transition: background 0.2s;
 }
 
-.gold-btn:active {
-  background: #e8c875;
+.main-btn:active {
+  background: #2A1F4C;
+  box-shadow: 0 4rpx 12rpx rgba(58, 47, 92, 0.3);
+}
+
+.btn-disabled {
+  background: #CBBDE6;
+  color: #FAF8FF;
+  pointer-events: none;
+}
+
+.btn-disabled:active {
+  background: #CBBDE6;
+  box-shadow: none;
 }
 
 .hint {
-  margin-top: 60rpx;
+  margin-top: 56rpx;
   font-size: 22rpx;
-  color: #7040b0;
+  color: #7A6B99;
   text-align: center;
-  padding: 0 40rpx;
+  padding: 0 60rpx;
 }
 
 /* ── Reading Screen ──────────────────────── */
@@ -250,25 +145,26 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding-top: 48rpx;
+  padding-top: 40rpx;
+  padding-bottom: 60rpx;
 }
 
 .rd-title {
   font-size: 38rpx;
   font-weight: bold;
-  color: #d4a843;
+  color: #3A2F5C;
 }
 
 .rd-subtitle {
   font-size: 26rpx;
-  color: #f0e6d3;
-  margin-top: 18rpx;
+  color: #7A6B99;
+  margin-top: 16rpx;
 }
 
 .rd-hint {
   font-size: 22rpx;
-  color: #7040b0;
-  margin-top: 12rpx;
+  color: #CBBDE6;
+  margin-top: 10rpx;
 }
 
 /* ── Cards ────────────────────────────────── */
@@ -276,9 +172,9 @@
 .cards-row {
   display: flex;
   justify-content: center;
-  gap: 24rpx;
-  margin-top: 36rpx;
-  padding: 0 20rpx;
+  gap: 20rpx;
+  margin-top: 32rpx;
+  padding: 0 16rpx;
 }
 
 .card-wrapper {
@@ -286,19 +182,19 @@
   flex-direction: column;
   align-items: center;
   flex: 1;
-  max-width: 220rpx;
+  max-width: 210rpx;
 }
 
 .pos-label {
-  font-size: 24rpx;
+  font-size: 22rpx;
   font-weight: bold;
-  color: #d4a843;
-  margin-bottom: 16rpx;
+  color: #3A2F5C;
+  margin-bottom: 12rpx;
 }
 
 .card {
-  width: 200rpx;
-  height: 312rpx;
+  width: 190rpx;
+  height: 296rpx;
   border-radius: 12rpx;
   position: relative;
 }
@@ -307,87 +203,92 @@
 .card-back {
   width: 100%;
   height: 100%;
-  background: #160830;
-  border: 2rpx solid #8a6220;
+  background: #FFFFFF;
+  border: 2rpx solid #CBBDE6;
   border-radius: 12rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
+  box-shadow: 0 2rpx 12rpx rgba(58, 47, 92, 0.06);
 }
 
 .card-back-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12rpx;
+  gap: 10rpx;
 }
 
 .back-star {
-  font-size: 72rpx;
-  color: #8a6220;
+  font-size: 64rpx;
+  color: #CBBDE6;
 }
 
 .back-text {
   font-size: 22rpx;
-  color: #7040b0;
+  color: #CBBDE6;
   letter-spacing: 4rpx;
 }
 
-/* Card front (revealed) */
+/* Card front */
 .card-front {
   width: 100%;
   height: 100%;
-  background: #160830;
-  border: 2rpx solid #d4a843;
+  background: #FFFFFF;
+  border: 2rpx solid #3A2F5C;
   border-radius: 12rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12rpx 8rpx;
+  padding: 10rpx 8rpx;
   box-sizing: border-box;
+  box-shadow: 0 2rpx 12rpx rgba(58, 47, 92, 0.08);
+}
+
+.card-front.hidden {
+  display: none;
 }
 
 .cf-header {
-  font-size: 20rpx;
+  font-size: 18rpx;
   font-weight: bold;
-  color: #d4a843;
+  color: #3A2F5C;
 }
 
 .cf-divider {
-  width: 80%;
+  width: 78%;
   height: 1rpx;
-  background: #8a6220;
-  margin: 8rpx 0;
+  background: #CBBDE6;
+  margin: 6rpx 0;
 }
 
 .cf-symbol {
-  font-size: 80rpx;
-  color: #2d1550;
+  font-size: 72rpx;
+  color: #E8E0FF;
   line-height: 1;
 }
 
 .cf-name {
-  font-size: 28rpx;
+  font-size: 26rpx;
   font-weight: bold;
-  color: #e8c875;
-  margin-top: 4rpx;
+  color: #3A2F5C;
+  margin-top: 2rpx;
 }
 
 .cf-ori {
-  font-size: 20rpx;
+  font-size: 18rpx;
   font-weight: bold;
-  color: #d4a843;
+  color: #3A2F5C;
 }
 
-.cf-ori.reversed {
-  color: #c87878;
+.cf-ori.rev {
+  color: #C87878;
 }
 
 .cf-keywords {
-  font-size: 18rpx;
-  color: #9b6fd0;
-  margin-top: 4rpx;
+  font-size: 16rpx;
+  color: #7A6B99;
+  margin-top: 2rpx;
   text-align: center;
 }
 
@@ -398,63 +299,47 @@
 
 @keyframes cardPulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); border-color: #e8c875; }
+  50% { transform: scale(1.05); border-color: #3A2F5C; }
 }
 
 /* ── Interpretation Panel ─────────────────── */
 
 .interp-panel {
   width: 660rpx;
-  height: 340rpx;
-  margin-top: 40rpx;
-  background: #160830;
-  border: 2rpx solid #8a6220;
+  height: 320rpx;
+  margin-top: 36rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #EEEEEE;
   border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(58, 47, 92, 0.04);
 }
 
 .interp-title {
   text-align: center;
   font-size: 26rpx;
   font-weight: bold;
-  color: #d4a843;
+  color: #3A2F5C;
   padding: 14rpx 0;
-  border-bottom: 1rpx solid #2d1550;
+  border-bottom: 1rpx solid #EEEEEE;
 }
 
 .interp-body {
   padding: 16rpx 20rpx;
   font-size: 26rpx;
-  color: #f0e6d3;
+  color: #333333;
   line-height: 1.8;
   white-space: pre-wrap;
 }
 
-/* ── Back Button ──────────────────────────── */
-
-.bottom-btns {
-  display: flex;
-  justify-content: center;
-  gap: 60rpx;
-  margin-top: 24rpx;
-  margin-bottom: 40rpx;
-}
+/* ── Back button ──────────────────────────── */
 
 .back-btn {
+  margin-top: 24rpx;
   font-size: 24rpx;
-  color: #7040b0;
+  color: #7A6B99;
   padding: 8rpx 24rpx;
 }
 
 .back-btn:active {
-  color: #d4a843;
-}
-
-.nav-profile {
-  font-size: 24rpx;
-  color: #7040b0;
-  padding: 8rpx 24rpx;
-}
-
-.nav-profile:active {
-  color: #d4a843;
+  color: #3A2F5C;
 }

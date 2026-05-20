@@ -11,87 +11,25 @@ const engine = new TarotEngine();
 
 Page({
   data: {
-    screen: 'welcome',       // 'welcome' | 'reading'
+    screen: 'welcome',
     question: '',
     displayQuestion: '',
     cards: [],
     positions: POSITIONS,
     revealedFlags: [false, false, false],
-    cardRevealing: -1,       // index of card currently animating
+    cardRevealing: -1,
     interpText: '',
-    interpBuffer: [],        // buffered interpretation parts
-    aiLoading: false,
-    // Daily card
-    dailyDrawn: false,
-    dailyCard: null,
-    dailyMessage: '',
-    dailyDateStr: ''
-  },
-
-  onLoad() {
-    this.checkDailyCard();
+    interpBuffer: [],
+    aiLoading: false
   },
 
   onShow() {
-    this.checkDailyCard();
-  },
-
-  // ── Daily card ──────────────────────────
-
-  checkDailyCard() {
-    const today = this._today();
-    const stored = wx.getStorageSync('dailyCard');
-    this.setData({ dailyDateStr: today });
-
-    if (stored && stored.date === today) {
-      this.setData({
-        dailyDrawn: true,
-        dailyCard: stored.card,
-        dailyMessage: stored.message
-      });
-    } else {
-      this.setData({
-        dailyDrawn: false,
-        dailyCard: null,
-        dailyMessage: ''
-      });
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 1 });
     }
   },
 
-  showDailyCard() {
-    if (this.data.dailyDrawn) return; // already drawn today
-    const card = engine.draw(1)[0];
-    const msg = this._dailyMessage(card);
-
-    this.setData({
-      dailyDrawn: true,
-      dailyCard: card,
-      dailyMessage: msg
-    });
-
-    wx.setStorageSync('dailyCard', {
-      date: this._today(),
-      card,
-      message: msg
-    });
-  },
-
-  _dailyMessage(card) {
-    const ori = card.reversed ? '逆位' : '正位';
-    const mean = card.reversed ? (card.rev_text || '') : card.upright;
-    const longer = (mean || '').length > 40 ? mean.slice(0, 40) + '…' : mean;
-    if (card.reversed) {
-      return `${card.name}（${ori}）出现在今日的指引中，提示你注意：${longer}`;
-    }
-    return `${card.name}（${ori}）照亮今日的道路：${longer}`;
-  },
-
-  _today() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  },
-
-  // ── Welcome screen ──────────────────────
+  // ── Welcome ──────────────────────────────
 
   onInput(e) {
     this.setData({ question: e.detail.value });
@@ -99,7 +37,8 @@ Page({
 
   startReading() {
     const q = (this.data.question || '').trim();
-    const question = q || '我的人生方向';
+    if (!q) return; // disabled when empty
+    const question = q;
     const cards = engine.draw(3);
     const app = getApp();
     app.globalData.question = question;
@@ -118,16 +57,15 @@ Page({
     });
   },
 
-  // ── Card reveal ─────────────────────────
+  // ── Card reveal ──────────────────────────
 
   revealCard(e) {
     const index = e.currentTarget.dataset.index;
     const { revealedFlags, cards, question } = this.data;
 
-    if (revealedFlags[index]) return; // already revealed
-    if (this.data.cardRevealing >= 0) return; // another card animating
+    if (revealedFlags[index]) return;
+    if (this.data.cardRevealing >= 0) return;
 
-    // Start pulse animation
     this.setData({ cardRevealing: index });
 
     setTimeout(() => {
@@ -164,7 +102,6 @@ Page({
         interpText: text
       };
 
-      // All three revealed: add overall reading
       if (revealedCount === 3) {
         const overall = generateOverall(question, cards);
         const tail = '\n── 综合解读（元素尊严算法）──────────────────\n' + overall + '\n';
@@ -172,7 +109,6 @@ Page({
         text += tail;
         update.interpText = text;
 
-        // Trigger AI reading
         if (!this.data.aiLoading) {
           update.aiLoading = true;
           const loading = '\n⟳  AI 深度解读请求中，请稍候...\n';
@@ -189,16 +125,14 @@ Page({
     }, 600);
   },
 
-  // ── AI reading via cloud function ───────
+  // ── AI ────────────────────────────────────
 
   fetchAIReading(question, cards, buffer) {
-    // Try cloud function first; if not available, skip silently
     wx.cloud.callFunction({
       name: 'aiReading',
       data: { question, cards }
     }).then(res => {
-      const aiText = res.result || '';
-      this.onAIResult(aiText, buffer);
+      this.onAIResult(res.result || '', buffer);
     }).catch(() => {
       this.onAIResult('', buffer);
     });
@@ -206,8 +140,6 @@ Page({
 
   onAIResult(text, buffer) {
     if (this.data.screen !== 'reading') return;
-
-    // Replace loading placeholder
     const last = buffer[buffer.length - 1];
     if (last && last.includes('AI 深度解读请求中')) {
       if (text) {
@@ -218,17 +150,11 @@ Page({
     }
 
     const interpText = buffer.join('');
-    this.setData({
-      aiLoading: false,
-      interpText,
-      interpBuffer: buffer
-    });
-
-    // Save to history
+    this.setData({ aiLoading: false, interpText, interpBuffer: buffer });
     this.saveReading(interpText);
   },
 
-  // ── Save reading ────────────────────────
+  // ── Save ──────────────────────────────────
 
   saveReading(interpText) {
     const { question, cards } = this.data;
@@ -238,21 +164,14 @@ Page({
         action: 'save',
         question,
         cards: cards.map(c => ({
-          name: c.name,
-          suit: c.suit,
-          num: c.num,
-          symbol: c.symbol,
-          reversed: c.reversed,
-          position: c.position,
-          key_u: c.key_u,
-          key_r: c.key_r
+          name: c.name, suit: c.suit, num: c.num, symbol: c.symbol,
+          reversed: c.reversed, position: c.position,
+          key_u: c.key_u, key_r: c.key_r
         })),
         interpText
       }
     }).catch(() => {});
   },
-
-  // ── Back ────────────────────────────────
 
   goWelcome() {
     this.setData({
@@ -263,9 +182,5 @@ Page({
       interpText: '',
       interpBuffer: []
     });
-  },
-
-  goProfile() {
-    wx.navigateTo({ url: '/pages/profile/profile' });
   }
 });

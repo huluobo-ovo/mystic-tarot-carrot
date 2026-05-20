@@ -1,13 +1,25 @@
 {
   "pages": [
+    "pages/daily/daily",
     "pages/index/index",
     "pages/profile/profile"
   ],
   "window": {
     "navigationBarTitleText": "神秘塔罗",
-    "navigationBarBackgroundColor": "#0d0221",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#0d0221"
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F2FF"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#3A2F5C",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      { "pagePath": "pages/daily/daily", "text": "今日指引" },
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/profile/profile", "text": "个人中心" }
+    ]
   },
   "sitemapLocation": "sitemap.json"
 }

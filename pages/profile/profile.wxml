@@ -25,17 +25,14 @@
 
   <!-- History -->
   <view class="history-section">
-    <view class="section-title">
-      <view class="sec-line"></view>
-      <text>历史占卜记录</text>
-      <view class="sec-line"></view>
-    </view>
+    <view class="section-title">历史占卜记录</view>
 
     <view wx:if="{{loading}}" class="loading">加载中...</view>
 
     <view wx:elif="{{readings.length === 0}}" class="empty">
-      <text>还没有占卜记录</text>
-      <text class="empty-hint">去首页开始第一次占卜吧 ✦</text>
+      <text class="empty-icon">✦</text>
+      <text class="empty-text">还没有占卜记录</text>
+      <text class="empty-hint">去首页开始第一次占卜吧</text>
     </view>
 
     <view wx:else class="reading-list">
@@ -66,8 +63,5 @@
       </view>
     </view>
   </view>
-
-  <!-- Back home -->
-  <view class="back-btn" bindtap="goHome">← 返回占卜</view>
 
 </view>

@@ -1,0 +1,14 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-item {{index === 1 ? 'tab-center' : ''}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-btn {{index === 1 ? 'tab-btn-round' : ''}} {{selected === index ? 'active' : ''}}">
+      <text class="tab-icon {{index === 1 ? 'tab-icon-big' : ''}}">{{item.icon}}</text>
+    </view>
+    <text class="tab-text {{selected === index ? 'active' : ''}}">{{item.text}}</text>
+  </view>
+</view>
