@@ -11,6 +11,36 @@
       <view class="divider-dot"></view>
     </view>
 
+    <!-- Daily card -->
+    <view class="daily-section" bindtap="showDailyCard">
+      <view class="daily-header">
+        <text class="daily-title">✦  今日指引  ✦</text>
+        <text class="daily-date">{{dailyDateStr}}</text>
+      </view>
+
+      <view wx:if="{{!dailyDrawn}}" class="daily-undrawn">
+        <view class="daily-card-back">
+          <text class="dcb-star">✦</text>
+        </view>
+        <view class="daily-tap-hint">点击抽取今日牌面</view>
+      </view>
+
+      <view wx:else class="daily-drawn">
+        <view class="daily-card-mini {{dailyCard.reversed ? 'rev' : ''}}">
+          <text class="dcm-symbol">{{dailyCard.symbol}}</text>
+          <text class="dcm-name">{{dailyCard.name}}</text>
+          <text class="dcm-ori">{{dailyCard.reversed ? '▽ 逆位' : '◆ 正位'}}</text>
+        </view>
+        <view class="daily-msg">
+          <text class="daily-msg-text">{{dailyMessage}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider divider-small">
+      <view class="divider-line"></view>
+    </view>
+
     <view class="prompt">你想探寻什么样的指引？</view>
 
     <view class="input-wrap">

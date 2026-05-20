@@ -121,7 +121,7 @@ function detectCategory(question) {
 // ── Card helpers ───────────────────────────────────────────
 
 function cardMeaning(card) {
-  return card.reversed ? card.reversed : card.upright;
+  return card.reversed ? (card.rev_text || card.reversed) : card.upright;
 }
 
 function cardKeywords(card) {
@@ -236,11 +236,15 @@ class TarotEngine {
   draw(n = 3) {
     const shuffled = shuffle(this._deck);
     const selected = shuffled.slice(0, n);
-    return selected.map((card, i) => ({
-      ...card,
-      reversed: Math.random() < 0.5,
-      position: POSITIONS[i]
-    }));
+    return selected.map((card, i) => {
+      const isRev = Math.random() < 0.5;
+      return {
+        ...card,
+        rev_text: card.reversed,   // save original reversed interpretation text
+        reversed: isRev,           // boolean: whether this draw is reversed
+        position: POSITIONS[i]
+      };
+    });
   }
 }
 

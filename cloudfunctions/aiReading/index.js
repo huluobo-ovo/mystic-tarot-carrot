@@ -43,7 +43,7 @@ exports.main = async (event) => {
   const cardLines = cards.map(c => {
     const ori = c.reversed ? '逆位' : '正位';
     const elem = SUIT_ELEMENT[c.suit] || '灵';
-    const meaning = c.reversed ? c.reversed : c.upright;
+    const meaning = c.reversed ? (c.rev_text || c.reversed) : c.upright;
     const kw = c.reversed ? c.key_r : c.key_u;
     return `- ${c.position}：${c.name}（${c.suit} · ${ori} · ${elem}元素）\n  牌意：${meaning}\n  关键词：${kw}`;
   }).join('\n');

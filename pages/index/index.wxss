@@ -60,6 +60,131 @@
   position: absolute;
 }
 
+/* ── Daily Card ──────────────────────────── */
+
+.daily-section {
+  width: 600rpx;
+  margin-top: 8rpx;
+  padding: 24rpx;
+  background: rgba(22, 8, 48, 0.7);
+  border: 1rpx solid #2d1550;
+  border-radius: 16rpx;
+  transition: border-color 0.3s;
+}
+
+.daily-section:active {
+  border-color: #8a6220;
+}
+
+.daily-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.daily-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #d4a843;
+  letter-spacing: 4rpx;
+}
+
+.daily-date {
+  font-size: 22rpx;
+  color: #7040b0;
+}
+
+/* Undrawn state */
+.daily-undrawn {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.daily-card-back {
+  width: 100rpx;
+  height: 140rpx;
+  background: #160830;
+  border: 2rpx solid #8a6220;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dcb-star {
+  font-size: 44rpx;
+  color: #8a6220;
+}
+
+.daily-tap-hint {
+  font-size: 26rpx;
+  color: #9b6fd0;
+}
+
+/* Drawn state */
+.daily-drawn {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.daily-card-mini {
+  min-width: 100rpx;
+  height: 140rpx;
+  background: #160830;
+  border: 2rpx solid #d4a843;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 6rpx;
+  box-sizing: border-box;
+}
+
+.daily-card-mini.rev {
+  border-color: #c87878;
+}
+
+.dcm-symbol {
+  font-size: 36rpx;
+  color: #2d1550;
+  line-height: 1;
+}
+
+.dcm-name {
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #e8c875;
+  margin-top: 4rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dcm-ori {
+  font-size: 18rpx;
+  color: #d4a843;
+  margin-top: 2rpx;
+}
+
+.daily-card-mini.rev .dcm-ori {
+  color: #c87878;
+}
+
+.daily-msg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.daily-msg-text {
+  font-size: 26rpx;
+  color: #f0e6d3;
+  line-height: 1.6;
+}
+
 .prompt {
   font-size: 28rpx;
   color: #f0e6d3;
