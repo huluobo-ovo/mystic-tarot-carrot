@@ -1,0 +1,108 @@
+<view class="container">
+
+  <!-- ====== WELCOME SCREEN ====== -->
+  <view wx:if="{{screen === 'welcome'}}" class="welcome">
+
+    <view class="title">✦   神秘塔罗   ✦</view>
+    <view class="subtitle">命 运 的 镜 子  ·  内 心 的 指 引</view>
+
+    <view class="divider">
+      <view class="divider-line"></view>
+      <view class="divider-dot"></view>
+    </view>
+
+    <view class="prompt">你想探寻什么样的指引？</view>
+
+    <view class="input-wrap">
+      <input
+        class="q-input"
+        value="{{question}}"
+        placeholder="感情  /  事业  /  人生方向..."
+        placeholder-class="placeholder"
+        focus="{{true}}"
+        bindinput="onInput"
+        bindconfirm="startReading"
+        maxlength="50"
+      />
+    </view>
+
+    <view class="btn-wrap" bindtap="startReading">
+      <view class="gold-btn">✦   请求塔罗的指引   ✦</view>
+    </view>
+
+    <view class="hint">塔罗牌不预测固定的命运，而是映照你内心深处的智慧与可能性</view>
+    <view class="divider divider-small">
+      <view class="divider-line"></view>
+    </view>
+
+    <view class="nav-profile" bindtap="goProfile">👤 个人主页</view>
+
+  </view>
+
+  <!-- ====== READING SCREEN ====== -->
+  <view wx:if="{{screen === 'reading'}}" class="reading">
+
+    <view class="rd-title">✦  神秘塔罗  ✦</view>
+    <view class="rd-subtitle">关于「{{displayQuestion}}」的指引</view>
+    <view class="rd-hint">点击牌面，揭示命运的指示</view>
+    <view class="divider divider-small">
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- Cards area -->
+    <view class="cards-row">
+      <view
+        wx:for="{{cards}}"
+        wx:key="index"
+        class="card-wrapper"
+        bindtap="revealCard"
+        data-index="{{index}}"
+      >
+        <view class="pos-label">【{{positions[index]}}】</view>
+
+        <!-- Card body -->
+        <view class="card {{revealedFlags[index] ? 'revealed' : ''}} {{cardRevealing === index ? 'revealing' : ''}}">
+
+          <!-- Back face -->
+          <view class="card-back" wx:if="{{!revealedFlags[index]}}">
+            <view class="card-back-inner">
+              <view class="back-star">★</view>
+              <view class="back-text">{{cardRevealing === index ? '' : '命运'}}</view>
+            </view>
+          </view>
+
+          <!-- Front face -->
+          <view class="card-front" wx:if="{{revealedFlags[index]}}">
+            <view class="cf-header">{{item.num}}  {{item.symbol}}</view>
+            <view class="cf-divider"></view>
+            <view class="cf-symbol">{{item.symbol}}</view>
+            <view class="cf-name">{{item.name}}</view>
+            <view class="cf-divider"></view>
+            <view class="cf-ori {{item.reversed ? 'reversed' : ''}}">
+              {{item.reversed ? '▽  逆位  ▽' : '◆  正位  ◆'}}
+            </view>
+            <view class="cf-keywords">
+              {{item.reversed ? item.key_r : item.key_u}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Interpretation panel -->
+    <scroll-view class="interp-panel" scroll-y="true">
+      <view class="interp-title">解  牌</view>
+      <view class="interp-body">
+        <text>{{interpText || '请依次点击牌面开始揭示...\n'}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- Bottom buttons -->
+    <view class="bottom-btns">
+      <view class="back-btn" bindtap="goWelcome">← 重新占卜</view>
+      <view class="nav-profile" bindtap="goProfile">👤 个人主页</view>
+    </view>
+
+  </view>
+
+</view>

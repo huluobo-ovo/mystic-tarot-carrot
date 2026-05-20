@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "神秘塔罗",
+    "navigationBarBackgroundColor": "#0d0221",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0d0221"
+  },
+  "sitemapLocation": "sitemap.json"
+}

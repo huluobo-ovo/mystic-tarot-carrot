@@ -1,0 +1,209 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d0221 0%, #18053c 100%);
+  padding-bottom: 60rpx;
+}
+
+/* ── Header ─────────────────────────────── */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx;
+  padding-bottom: 40rpx;
+}
+
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 2rpx solid #8a6220;
+  border-radius: 50%;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.avatar-btn::after {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #160830;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-place-icon {
+  font-size: 64rpx;
+  color: #8a6220;
+}
+
+.nickname-wrap {
+  margin-top: 28rpx;
+}
+
+.nickname-input {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #e8c875;
+  min-width: 300rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.nick-placeholder {
+  color: #7040b0;
+  font-size: 28rpx;
+}
+
+.uid {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #2d1550;
+}
+
+/* ── History section ────────────────────── */
+
+.history-section {
+  padding: 0 36rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  margin: 40rpx 0 28rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #d4a843;
+}
+
+.sec-line {
+  width: 80rpx;
+  height: 1rpx;
+  background: #8a6220;
+}
+
+.loading, .empty {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #7040b0;
+  font-size: 26rpx;
+}
+
+.empty-hint {
+  display: block;
+  margin-top: 16rpx;
+  color: #d4a843;
+  font-size: 24rpx;
+}
+
+/* ── Reading items ──────────────────────── */
+
+.reading-item {
+  background: #160830;
+  border: 1rpx solid #2d1550;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.ri-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.ri-question {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #f0e6d3;
+}
+
+.ri-date {
+  font-size: 22rpx;
+  color: #7040b0;
+}
+
+.ri-cards {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+}
+
+.ri-card-tag {
+  font-size: 22rpx;
+  color: #e8c875;
+  background: rgba(212, 168, 67, 0.1);
+  border: 1rpx solid #8a6220;
+  border-radius: 6rpx;
+  padding: 4rpx 14rpx;
+}
+
+.ri-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ri-expand {
+  font-size: 24rpx;
+  color: #d4a843;
+  padding: 8rpx 0;
+}
+
+.ri-expand:active {
+  color: #e8c875;
+}
+
+.ri-delete {
+  font-size: 24rpx;
+  color: #c87878;
+  padding: 8rpx 16rpx;
+}
+
+.ri-delete:active {
+  color: #ff9999;
+}
+
+.ri-interp {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #2d1550;
+  font-size: 24rpx;
+  color: #c0b0d0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* ── Back button ────────────────────────── */
+
+.back-btn {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+  color: #7040b0;
+}
+
+.back-btn:active {
+  color: #d4a843;
+}

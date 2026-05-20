@@ -1,0 +1,73 @@
+<view class="container">
+
+  <!-- Header -->
+  <view class="header">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{profile.avatarUrl}}" class="avatar" src="{{profile.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-place-icon">✦</text>
+      </view>
+    </button>
+
+    <view class="nickname-wrap">
+      <input
+        class="nickname-input"
+        type="nickname"
+        value="{{profile.nickName}}"
+        placeholder="点击设置昵称"
+        placeholder-class="nick-placeholder"
+        bindblur="onNicknameSave"
+      />
+    </view>
+
+    <view class="uid">ID: {{uid}}</view>
+  </view>
+
+  <!-- History -->
+  <view class="history-section">
+    <view class="section-title">
+      <view class="sec-line"></view>
+      <text>历史占卜记录</text>
+      <view class="sec-line"></view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+    <view wx:elif="{{readings.length === 0}}" class="empty">
+      <text>还没有占卜记录</text>
+      <text class="empty-hint">去首页开始第一次占卜吧 ✦</text>
+    </view>
+
+    <view wx:else class="reading-list">
+      <view
+        wx:for="{{readings}}"
+        wx:key="_id"
+        class="reading-item"
+      >
+        <view class="ri-header">
+          <text class="ri-question">关于「{{item.question}}」</text>
+          <text class="ri-date">{{item.dateStr}}</text>
+        </view>
+
+        <view class="ri-cards">
+          <text wx:for="{{item.cards}}" wx:key="index" wx:for-item="c" class="ri-card-tag">
+            {{c.name}}{{c.reversed ? '(逆)' : '(正)'}}
+          </text>
+        </view>
+
+        <view class="ri-actions">
+          <view class="ri-expand" bindtap="toggleExpand" data-id="{{item._id}}">
+            {{expandedId === item._id ? '收起 ▲' : '展开解读 ▼'}}
+          </view>
+          <view class="ri-delete" bindtap="deleteReading" data-id="{{item._id}}">删除</view>
+        </view>
+
+        <view wx:if="{{expandedId === item._id}}" class="ri-interp">{{item.interpText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Back home -->
+  <view class="back-btn" bindtap="goHome">← 返回占卜</view>
+
+</view>

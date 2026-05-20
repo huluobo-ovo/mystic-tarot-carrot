@@ -1,0 +1,335 @@
+/* ── Colors ─────────────────────────────── */
+/* BG: #0d0221, Card BG: #160830, Gold: #d4a843, GoldL: #e8c875, GoldD: #8a6220, Cream: #f0e6d3, Purple: #7040b0 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d0221 0%, #18053c 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Welcome ─────────────────────────────── */
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120rpx;
+  width: 100%;
+}
+
+.title {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #d4a843;
+  letter-spacing: 8rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #f0e6d3;
+  margin-top: 24rpx;
+  letter-spacing: 6rpx;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 36rpx 0;
+  width: 70%;
+  position: relative;
+}
+
+.divider-small {
+  margin: 28rpx 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #8a6220;
+}
+
+.divider-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #8a6220;
+  position: absolute;
+}
+
+.prompt {
+  font-size: 28rpx;
+  color: #f0e6d3;
+  margin-top: 12rpx;
+}
+
+.input-wrap {
+  margin-top: 36rpx;
+  padding: 4rpx;
+  background: #8a6220;
+  border-radius: 8rpx;
+}
+
+.q-input {
+  width: 560rpx;
+  height: 80rpx;
+  background: #160830;
+  color: #f0e6d3;
+  font-size: 28rpx;
+  text-align: center;
+  border-radius: 6rpx;
+  padding: 0 24rpx;
+}
+
+.placeholder {
+  color: #7040b0;
+  font-size: 26rpx;
+}
+
+.btn-wrap {
+  margin-top: 48rpx;
+  padding: 6rpx;
+  background: #8a6220;
+  border-radius: 10rpx;
+}
+
+.gold-btn {
+  padding: 20rpx 56rpx;
+  background: #d4a843;
+  color: #0d0221;
+  font-size: 30rpx;
+  font-weight: bold;
+  border-radius: 8rpx;
+  letter-spacing: 4rpx;
+}
+
+.gold-btn:active {
+  background: #e8c875;
+}
+
+.hint {
+  margin-top: 60rpx;
+  font-size: 22rpx;
+  color: #7040b0;
+  text-align: center;
+  padding: 0 40rpx;
+}
+
+/* ── Reading Screen ──────────────────────── */
+
+.reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: 48rpx;
+}
+
+.rd-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #d4a843;
+}
+
+.rd-subtitle {
+  font-size: 26rpx;
+  color: #f0e6d3;
+  margin-top: 18rpx;
+}
+
+.rd-hint {
+  font-size: 22rpx;
+  color: #7040b0;
+  margin-top: 12rpx;
+}
+
+/* ── Cards ────────────────────────────────── */
+
+.cards-row {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 36rpx;
+  padding: 0 20rpx;
+}
+
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 220rpx;
+}
+
+.pos-label {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #d4a843;
+  margin-bottom: 16rpx;
+}
+
+.card {
+  width: 200rpx;
+  height: 312rpx;
+  border-radius: 12rpx;
+  position: relative;
+}
+
+/* Card back */
+.card-back {
+  width: 100%;
+  height: 100%;
+  background: #160830;
+  border: 2rpx solid #8a6220;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-back-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.back-star {
+  font-size: 72rpx;
+  color: #8a6220;
+}
+
+.back-text {
+  font-size: 22rpx;
+  color: #7040b0;
+  letter-spacing: 4rpx;
+}
+
+/* Card front (revealed) */
+.card-front {
+  width: 100%;
+  height: 100%;
+  background: #160830;
+  border: 2rpx solid #d4a843;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 8rpx;
+  box-sizing: border-box;
+}
+
+.cf-header {
+  font-size: 20rpx;
+  font-weight: bold;
+  color: #d4a843;
+}
+
+.cf-divider {
+  width: 80%;
+  height: 1rpx;
+  background: #8a6220;
+  margin: 8rpx 0;
+}
+
+.cf-symbol {
+  font-size: 80rpx;
+  color: #2d1550;
+  line-height: 1;
+}
+
+.cf-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #e8c875;
+  margin-top: 4rpx;
+}
+
+.cf-ori {
+  font-size: 20rpx;
+  font-weight: bold;
+  color: #d4a843;
+}
+
+.cf-ori.reversed {
+  color: #c87878;
+}
+
+.cf-keywords {
+  font-size: 18rpx;
+  color: #9b6fd0;
+  margin-top: 4rpx;
+  text-align: center;
+}
+
+/* Reveal animation */
+.card.revealing .card-back {
+  animation: cardPulse 0.6s ease-in-out;
+}
+
+@keyframes cardPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); border-color: #e8c875; }
+}
+
+/* ── Interpretation Panel ─────────────────── */
+
+.interp-panel {
+  width: 660rpx;
+  height: 340rpx;
+  margin-top: 40rpx;
+  background: #160830;
+  border: 2rpx solid #8a6220;
+  border-radius: 12rpx;
+}
+
+.interp-title {
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #d4a843;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #2d1550;
+}
+
+.interp-body {
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: #f0e6d3;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* ── Back Button ──────────────────────────── */
+
+.bottom-btns {
+  display: flex;
+  justify-content: center;
+  gap: 60rpx;
+  margin-top: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.back-btn {
+  font-size: 24rpx;
+  color: #7040b0;
+  padding: 8rpx 24rpx;
+}
+
+.back-btn:active {
+  color: #d4a843;
+}
+
+.nav-profile {
+  font-size: 24rpx;
+  color: #7040b0;
+  padding: 8rpx 24rpx;
+}
+
+.nav-profile:active {
+  color: #d4a843;
+}

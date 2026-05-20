@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Cloud function built dependencies (wx-server-sdk etc.)
+cloudfunctions/*/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# WeChat dev tools temp
+.wechat/
+project.private.config.json
